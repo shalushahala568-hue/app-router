@@ -1,6 +1,6 @@
 "use client"
 
-import { createContext, useContext, useState, ReactNode } from "react"
+import { createContext, useContext, useState, ReactNode, useMemo } from "react"
 
 /* ---------------- TYPES ---------------- */
 
@@ -21,24 +21,26 @@ type CartContextType = {
   removeFromCart: (id: number) => void
   increaseQuantity: (id: number) => void
   decreaseQuantity: (id: number) => void
+  clearCart: () => void
   totalItems: number
   totalPrice: number
 }
 
 /* ---------------- CONTEXT ---------------- */
 
-const CartContext = createContext<CartContextType | null>(null)
+const CartContext = createContext<CartContextType | undefined>(undefined)
 
 /* ---------------- PROVIDER ---------------- */
 
 export function CartProvider({ children }: { children: ReactNode }) {
   const [cart, setCart] = useState<CartItem[]>([])
 
+  /* Add Item */
   const addToCart = (product: Product) => {
     setCart(prev => {
-      const existingItem = prev.find(item => item.id === product.id)
+      const existing = prev.find(item => item.id === product.id)
 
-      if (existingItem) {
+      if (existing) {
         return prev.map(item =>
           item.id === product.id
             ? { ...item, quantity: item.quantity + 1 }
@@ -50,10 +52,12 @@ export function CartProvider({ children }: { children: ReactNode }) {
     })
   }
 
+  /* Remove Item */
   const removeFromCart = (id: number) => {
     setCart(prev => prev.filter(item => item.id !== id))
   }
 
+  /* Increase */
   const increaseQuantity = (id: number) => {
     setCart(prev =>
       prev.map(item =>
@@ -64,6 +68,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
     )
   }
 
+  /* Decrease */
   const decreaseQuantity = (id: number) => {
     setCart(prev =>
       prev
@@ -76,14 +81,20 @@ export function CartProvider({ children }: { children: ReactNode }) {
     )
   }
 
-  const totalItems = cart.reduce(
-    (total, item) => total + item.quantity,
-    0
+  /* Clear Cart */
+  const clearCart = () => {
+    setCart([])
+  }
+
+  /* Memoized Calculations */
+  const totalItems = useMemo(
+    () => cart.reduce((total, item) => total + item.quantity, 0),
+    [cart]
   )
 
-  const totalPrice = cart.reduce(
-    (total, item) => total + item.price * item.quantity,
-    0
+  const totalPrice = useMemo(
+    () => cart.reduce((total, item) => total + item.price * item.quantity, 0),
+    [cart]
   )
 
   return (
@@ -94,6 +105,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
         removeFromCart,
         increaseQuantity,
         decreaseQuantity,
+        clearCart,
         totalItems,
         totalPrice,
       }}

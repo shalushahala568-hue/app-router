@@ -3,68 +3,102 @@
 import Link from "next/link"
 
 export default function Footer() {
-
   const scrollToTop = () => {
     window.scrollTo({
       top: 0,
-      behavior: "smooth",   // 🔥 smooth scrolling
+      behavior: "smooth",
     })
   }
 
   return (
-    <footer className="bg-black text-gray-300 pt-12 pb-6 mt-16">
+    <footer className="bg-black text-gray-400 mt-20 border-t border-gray-800">
+      
+      {/* Back To Top */}
+      <div
+        onClick={scrollToTop}
+        className="bg-gray-900 text-center py-4 cursor-pointer hover:bg-gray-800 transition font-medium tracking-wide"
+      >
+        Back to Top ↑
+      </div>
 
-      <div className="max-w-6xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-10">
+      {/* Navigation Section */}
+      <div className="max-w-7xl mx-auto px-6 py-14 grid grid-cols-2 md:grid-cols-4 gap-10">
 
-        {/* Brand */}
+        {/* Column 1 */}
         <div>
-          <h2 className="text-2xl font-bold text-white mb-4">
-            ShopVerse
-          </h2>
-          <p className="text-gray-400">
-            Your trusted online shopping destination for quality and value.
-          </p>
-        </div>
-
-        {/* Quick Links */}
-        <div>
-          <h3 className="text-xl font-semibold text-white mb-4">
-            Quick Links
-          </h3>
-          <ul className="space-y-2">
-            <li><Link href="/" className="hover:text-white">Home</Link></li>
-            <li><Link href="/products" className="hover:text-white">Products</Link></li>
-            <li><Link href="/about" className="hover:text-white">About</Link></li>
-            <li><Link href="/cart" className="hover:text-white">Cart</Link></li>
+          <h3 className="font-semibold mb-4 text-white text-lg">Shop</h3>
+          <ul className="space-y-3">
+            <li>
+              <Link href="/products" className="hover:text-white transition">
+                All Products
+              </Link>
+            </li>
+            <li>
+              <Link href="/cart" className="hover:text-white transition">
+                Cart
+              </Link>
+            </li>
           </ul>
         </div>
 
-        {/* Contact */}
+        {/* Column 2 */}
         <div>
-          <h3 className="text-xl font-semibold text-white mb-4">
-            Contact
-          </h3>
-          <p>Email: support@shopverse.com</p>
-          <p>Phone: +91 98765 43210</p>
-          <p>Location: India</p>
+          <h3 className="font-semibold mb-4 text-white text-lg">Company</h3>
+          <ul className="space-y-3">
+            <li>
+              <Link href="/about" className="hover:text-white transition">
+                About Us
+              </Link>
+            </li>
+            <li>
+              <Link href="/contact" className="hover:text-white transition">
+                Contact
+              </Link>
+            </li>
+          </ul>
+        </div>
+
+        {/* Column 3 */}
+        <div>
+          <h3 className="font-semibold mb-4 text-white text-lg">Support</h3>
+          <ul className="space-y-3">
+            <li>
+              <Link href="/products" className="hover:text-white transition">
+                Browse Products
+              </Link>
+            </li>
+            <li>
+              <Link href="/contact" className="hover:text-white transition">
+                Help Center
+              </Link>
+            </li>
+          </ul>
+        </div>
+
+        {/* Column 4 */}
+        <div>
+          <h3 className="font-semibold mb-4 text-white text-lg">Account</h3>
+          <ul className="space-y-3">
+            <li>
+              <Link href="/cart" className="hover:text-white transition">
+                View Cart
+              </Link>
+            </li>
+            <li>
+              <Link href="/" className="hover:text-white transition">
+                Home
+              </Link>
+            </li>
+          </ul>
         </div>
 
       </div>
 
-      {/* Back To Top */}
-      <div className="text-center mt-8">
-        <button
-          onClick={scrollToTop}
-          className="text-indigo-400 hover:text-white transition"
-        >
-          ↑ Back to Top
-        </button>
+      {/* Bottom Bar */}
+      <div className="border-t border-gray-800 text-center py-6 text-sm text-gray-500">
+        © {new Date().getFullYear()} Luxora. All rights reserved.
       </div>
 
-      {/* Bottom */}
-      <div className="text-center text-gray-500 mt-6 border-t border-gray-800 pt-6">
-        © 2026 ShopVerse. All rights reserved.
-      </div>
     </footer>
   )
 }

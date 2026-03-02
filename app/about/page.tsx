@@ -1,96 +1,57 @@
-import Image from "next/image"
+export const metadata = {
+  title: "About Us - Ecom",
+}
 
-export default function About() {
+export default function AboutPage() {
   return (
-    <div className="bg-gray-50">
+    <section className="max-w-5xl mx-auto py-20 px-6">
 
-      {/* HERO SECTION */}
-      <div className="relative h-[60vh] flex items-center justify-center text-center overflow-hidden">
+      {/* Gradient Heading */}
+      <h1 className="text-5xl font-extrabold mb-8 text-center bg-gradient-to-r from-blue-500 to-indigo-600 bg-clip-text text-transparent">
+        About Ecom
+      </h1>
 
-        {/* Background */}
-        <div
-          className="absolute inset-0 bg-cover bg-center scale-110"
-          style={{
-            backgroundImage:
-              "url('https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a')",
-          }}
-        ></div>
+      {/* Description */}
+      <p className="text-gray-600 leading-8 mb-12 text-lg text-center max-w-3xl mx-auto">
+        Ecom is a modern ecommerce platform built using Next.js App Router.
+        Our mission is to provide high-quality products with a fast, seamless,
+        and optimized shopping experience.
+      </p>
 
-        {/* Overlay */}
-        <div className="absolute inset-0 bg-black/60 backdrop-blur-sm"></div>
+      {/* Features Section */}
+      <div className="grid md:grid-cols-3 gap-10 mt-10">
 
-        {/* Content */}
-        <div className="relative z-10 text-white px-6">
-          <h1 className="text-4xl md:text-5xl font-bold mb-4">
-            About <span className="text-indigo-400">ShopVerse</span>
-          </h1>
-          <p className="text-lg text-gray-200 max-w-2xl mx-auto">
-            Delivering premium quality products with trust, speed and excellence.
+        {/* Card 1 */}
+        <div className="bg-white/80 backdrop-blur-md border border-gray-200 shadow-md rounded-2xl p-8 text-center hover:shadow-2xl hover:-translate-y-2 transition-all duration-300">
+          <h3 className="font-semibold text-gray-900 text-xl mb-4">
+            🚚 Fast Delivery
+          </h3>
+          <p className="text-gray-600 leading-7">
+            We ensure quick shipping and reliable service for every order placed on our platform.
           </p>
         </div>
-      </div>
 
-      {/* MISSION SECTION */}
-      <div className="max-w-6xl mx-auto px-6 py-16 grid md:grid-cols-2 gap-12 items-center">
-
-        {/* Image */}
-        <div className="rounded-2xl overflow-hidden shadow-xl">
-          <Image
-            src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da"
-            alt="Shopping"
-            width={600}
-            height={400}
-            className="w-full h-auto object-cover"
-          />
+        {/* Card 2 */}
+        <div className="bg-white/80 backdrop-blur-md border border-gray-200 shadow-md rounded-2xl p-8 text-center hover:shadow-2xl hover:-translate-y-2 transition-all duration-300">
+          <h3 className="font-semibold text-gray-900 text-xl mb-4">
+            🔒 Secure Payment
+          </h3>
+          <p className="text-gray-600 leading-7">
+            Your transactions are fully encrypted and protected with advanced security measures.
+          </p>
         </div>
 
-        {/* Text */}
-        <div>
-          <h2 className="text-3xl font-bold mb-6 text-gray-800">
-            Our Mission
-          </h2>
-          <p className="text-gray-600 mb-4 leading-relaxed">
-            We aim to provide high-quality products at affordable prices.
-            Our platform is designed for a seamless and secure shopping experience.
-          </p>
-          <p className="text-gray-600 mb-4 leading-relaxed">
-            Customer satisfaction, fast delivery, and premium quality are our top priorities.
-          </p>
-          <p className="text-gray-600 leading-relaxed">
-            Shop confidently with <span className="font-semibold text-indigo-600">ShopVerse</span>.
+        {/* Card 3 */}
+        <div className="bg-white/80 backdrop-blur-md border border-gray-200 shadow-md rounded-2xl p-8 text-center hover:shadow-2xl hover:-translate-y-2 transition-all duration-300">
+          <h3 className="font-semibold text-gray-900 text-xl mb-4">
+            ⭐ Quality Products
+          </h3>
+          <p className="text-gray-600 leading-7">
+            We carefully select premium items to ensure customer satisfaction and trust.
           </p>
         </div>
 
       </div>
-
-      {/* FEATURES SECTION */}
-      <div className="bg-white py-16">
-        <div className="max-w-6xl mx-auto px-6 grid md:grid-cols-3 gap-10 text-center">
-
-          <div className="p-8 rounded-2xl shadow-lg hover:shadow-2xl transition duration-300">
-            <h4 className="text-2xl mb-4">🚚 Fast Delivery</h4>
-            <p className="text-gray-600">
-              Quick and reliable shipping with real-time tracking support.
-            </p>
-          </div>
-
-          <div className="p-8 rounded-2xl shadow-lg hover:shadow-2xl transition duration-300">
-            <h4 className="text-2xl mb-4">🔒 Secure Payment</h4>
-            <p className="text-gray-600">
-              Safe and encrypted payment gateway for secure transactions.
-            </p>
-          </div>
-
-          <div className="p-8 rounded-2xl shadow-lg hover:shadow-2xl transition duration-300">
-            <h4 className="text-2xl mb-4">💬 24/7 Support</h4>
-            <p className="text-gray-600">
-              Dedicated support team available anytime you need help.
-            </p>
-          </div>
-
-        </div>
-      </div>
-
-    </div>
+    </section>
   )
 }

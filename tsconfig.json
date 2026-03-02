@@ -36,7 +36,7 @@
     "**/*.mts",
     "**/*.ts",
     "**/*.tsx"
-  ],
+, "app/api/api.js"  ],
   "exclude": [
     "node_modules"
   ]

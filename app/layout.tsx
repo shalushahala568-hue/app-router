@@ -1,7 +1,7 @@
 import "./globals.css"
+import { CartProvider } from "./context/CartContext"
 import Navbar from "./components/Navbar"
 import Footer from "./components/footer"
-import { CartProvider } from "./context/CartContext"
 
 export default function RootLayout({
   children,
@@ -9,18 +9,20 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en">
-      <body className="bg-gradient-to-br from-gray-50 to-gray-200 min-h-screen flex flex-col">
-        
-        
-        <CartProvider>
+    <html lang="en" className="scroll-smooth">
+      <body className="bg-gradient-to-b from-gray-50 to-gray-100 text-gray-800 antialiased">
 
+        <CartProvider>
+          
+          {/* Navbar */}
           <Navbar />
 
-          <main className="flex-1 px-6 md:px-16 py-10">
+          {/* Page Content */}
+          <main className="min-h-screen">
             {children}
           </main>
 
+          {/* Footer */}
           <Footer />
 
         </CartProvider>
